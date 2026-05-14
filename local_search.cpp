@@ -5,15 +5,20 @@ bool LocalSearch::apply_1_1_swaps(Solution& sol, const Graph& graph) {
     bool improved = false;
     for (int u = 1; u <= graph.N; ++u) {
         if (sol.selected[u]) {
+            int best_v = -1;
+            long long max_weight = graph.weights[u];
+            
             for (int v : graph.adj[u]) {
-                if (sol.blocked_count[v] == 1) { // Only u blocks v
-                    if (graph.weights[v] > graph.weights[u]) {
-                        sol.remove_vertex(u, graph.adj, graph.weights);
-                        sol.add_vertex(v, graph.adj, graph.weights);
-                        improved = true;
-                        break; // u is gone, move to next u
-                    }
+                if (sol.blocked_count[v] == 1 && graph.weights[v] > max_weight) {
+                    max_weight = graph.weights[v];
+                    best_v = v;
                 }
+            }
+            
+            if (best_v != -1) {
+                sol.remove_vertex(u, graph.adj, graph.weights);
+                sol.add_vertex(best_v, graph.adj, graph.weights);
+                improved = true;
             }
         }
     }
