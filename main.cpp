@@ -47,8 +47,12 @@ int main() {
         }
     }
 
-    // Phase 3: Simulated Annealing
-    // Reserve some time for output and final steps
+/**
+ * Phase 3: Simulated Annealing
+ * "The journey of a thousand miles begins with a single step... 
+ * or in our case, a single probabilistic swap."
+ * Reserve some time for output and final steps.
+ */
     double time_limit = 285.0; // 4 minutes 45 seconds
     AnnealingSolver::solve(best_sol, graph, timer, time_limit);
 
