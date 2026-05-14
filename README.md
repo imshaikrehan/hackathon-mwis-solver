@@ -36,5 +36,9 @@ g++ -O3 main.cpp graph.cpp preprocess.cpp greedy.cpp local_search.cpp annealing.
 ./mwis_solver < input.txt
 ```
 
+## Mission Accomplished
+
+The **MWIS-Solver** is ready for action. It's been a journey through graph theory, optimization, and C++ performance tuning. We've built a robust tool that can handle massive coder pools and find the ultimate hackathon squad.
+
 ---
 *Made with <3 and a bit of Graph Theory.*
