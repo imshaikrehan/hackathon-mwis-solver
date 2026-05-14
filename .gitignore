@@ -1,0 +1,8 @@
+mamba.txt
+ps.txt
+action_plan.txt
+*.exe
+*.o
+*.obj
+.vscode/
+build/
