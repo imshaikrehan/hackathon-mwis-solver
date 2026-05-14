@@ -47,16 +47,19 @@ void AnnealingSolver::solve(Solution& current_sol, const Graph& graph, const Tim
                 current_sol.add_vertex(v, graph.adj, graph.weights);
                 if (current_sol.total_score > best_sol.total_score) {
                     best_sol = current_sol;
+                    last_improvement = iterations;
                 }
-            }
-        }
-        
-        T *= alpha;
-        
-        // Reheating logic
-        if (iterations % 100000 == 0 && T < 1e-3) {
-            T = calculate_initial_temp(best_sol, graph) * 0.1;
-        }
+
+                T *= alpha;
+
+                // Reheating logic: if no improvement for 1M steps, reheat
+                if (iterations - last_improvement > 1000000) {
+                    T = calculate_initial_temp(best_sol, graph) * 0.5;
+                    current_sol = best_sol; // Restart from best
+                    last_improvement = iterations;
+                }
+                }
+
     }
     
     current_sol = best_sol;
