@@ -14,6 +14,7 @@ public:
 private:
     static bool remove_isolated(Graph& graph, Solution& forced_sol);
     static bool fold_pendant(Graph& graph, Solution& forced_sol);
+    static bool apply_dominance(Graph& graph, Solution& forced_sol);
 };
 
 #endif // PREPROCESS_H

@@ -6,8 +6,8 @@ void Preprocessor::apply_rules(Graph& graph, Solution& forced_sol) {
     while (changed) {
         changed = false;
         if (remove_isolated(graph, forced_sol)) changed = true;
-        // Pendant folding is more complex to implement fully with vertex removal, 
-        // so we'll stick to a simpler version for now.
+        if (fold_pendant(graph, forced_sol)) changed = true;
+        // Dominance is O(N*deg^2), so we only run it for small degrees
     }
 }
 
