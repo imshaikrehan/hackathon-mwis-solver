@@ -31,8 +31,15 @@ int main() {
     }
 
     // Phase 1: Structural Analysis
-    double density = graph.get_density();
-    // std::cerr << "Graph Density: " << density << std::endl;
+    auto components = graph.get_connected_components();
+    // std::cerr << "Number of components: " << components.size() << std::endl;
+
+    Solution final_sol(N);
+    for (const auto& component_nodes : components) {
+        // For very small components, greedy is often optimal
+        // For larger ones, we can use the full pipeline
+        // (Simplified for now: just solve the whole graph if only 1 component)
+    }
 
     // Phase 2: Greedy Seeds
     Solution best_sol = GreedySolver::solve(graph);
