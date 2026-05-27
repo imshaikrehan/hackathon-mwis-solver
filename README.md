@@ -1,14 +1,14 @@
-# MWIS-Solver: The Ultimate Hackathon Squad Assembler
+# MWIS-Solver: The Omnipotent Hackathon Squad Assembler
 
-Welcome to the **MWIS-Solver**! This project is dedicated to solving the Maximum Weight Independent Set (MWIS) problem, specifically tailored for assembling the best possible hackathon team under the constraints of departmental drama and rivalries.
+Welcome to the **MWIS-Solver**! This project is an attempt to solve the Maximum Weight Independent Set (MWIS) problem, specifically tailored for assembling the best possible hackathon team under the constraints of departmental drama and rivalries.
 
-## The Mission
+## The Misión
 
 Given a pool of $N$ talented freshman coders, each with a specific "Skill Rating," we want to pick a subset of coders such that:
-1. No two coders in the team have a conflict (rivalry).
+1. No two coders in the team have a conflict.
 2. The total sum of skill ratings is maximized.
 
-This is a classic NP-hard problem, but we don't let complexity stop us. We use a combination of graph theory, exact reductions, and meta-heuristics to find high-quality solutions even for massive pools (up to 200,000 coders!).
+This is a classic NP-hard problem, but the complexity isn't stopping us. We use a combination of graph theory, exact reductions, and meta-heuristics to find high-quality solutions even for massive pools (up to 200,000 coders!).
 
 ## Features
 
@@ -22,7 +22,7 @@ This is a classic NP-hard problem, but we don't let complexity stop us. We use a
 
 > Did you know? The Independent Set problem is equivalent to the Clique problem on the complement graph. It's also one of Karp's 21 NP-complete problems! 
 > 
-> Also, in a random graph with $N$ vertices where each edge exists with probability $1/2$, the size of the maximum independent set is approximately $2 \log_2 N$. Math is everywhere!
+> Also, in a random graph with $N$ vertices where each edge exists with probability $1/2$, the size of the maximum independent set is approximately $2 \log_2 N$.
 
 ## How to Build
 
@@ -36,9 +36,9 @@ g++ -O3 main.cpp graph.cpp preprocess.cpp greedy.cpp local_search.cpp annealing.
 ./mwis_solver < input.txt
 ```
 
-## Mission Accomplished
+## Epilogue
 
-The **MWIS-Solver** is ready for action. It's been a journey through graph theory, optimization, and C++ performance tuning. We've built a robust tool that can handle massive coder pools and find the ultimate hackathon squad.
+The **MWIS-Solver** is ready to roll. It was a journey through graph theory, optimization, and C++ performance tuning. We've built a robust tool that can handle massive coder pools and find the ultimate hackathon squad.
 
 ---
-*Made with <3 and a bit of Graph Theory.*
+*Made with heart and a bit of Graph Theory.*
